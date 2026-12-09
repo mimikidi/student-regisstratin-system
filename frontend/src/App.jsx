@@ -1,29 +1,11 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
+import ProtectedRoute from "./components/ProtectedRoute";
+import { ROLES } from "./services/authService";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import AdminDashboard from "./pages/AdminDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
-
-function ProtectedRoute({ role, children }) {
-  const token = localStorage.getItem("token");
-  const user = JSON.parse(localStorage.getItem("user") || "null");
-
-  if (!token || !user) {
-    return <Navigate to="/login" replace />;
-  }
-
-  if (user.role !== role) {
-    return (
-      <Navigate
-        to={user.role === "admin" ? "/admin-dashboard" : "/student-dashboard"}
-        replace
-      />
-    );
-  }
-
-  return children;
-}
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
   return (
@@ -34,22 +16,27 @@ function App() {
         <Route path="/register" element={<Register />} />
 
         <Route
-          path="/admin-dashboard"
+          path="/student-dashboard"
           element={
-            <ProtectedRoute role="admin">
-              <AdminDashboard />
+            <ProtectedRoute
+              role={ROLES.STUDENT}
+              permission="student:dashboard"
+            >
+              <StudentDashboard />
             </ProtectedRoute>
           }
         />
 
         <Route
-          path="/student-dashboard"
+          path="/admin-dashboard"
           element={
-            <ProtectedRoute role="student">
-              <StudentDashboard />
+            <ProtectedRoute role={ROLES.ADMIN} permission="admin:dashboard">
+              <AdminDashboard />
             </ProtectedRoute>
           }
         />
+
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
   );

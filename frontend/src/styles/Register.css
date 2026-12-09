@@ -68,6 +68,8 @@
   border: 1px solid #cbd5e1;
   border-radius: 7px;
   font-size: 14px;
+  color: #1e293b;
+  background: #ffffff;
   outline: none;
 }
 
@@ -96,6 +98,20 @@
 
 .register-button:hover {
   background: #1d4ed8;
+}
+
+.register-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-error {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 14px;
 }
 
 .register-login {
