@@ -1,16 +1,23 @@
+
 const pool = require("../config/db");
 
 // GET ADMIN DASHBOARD STATISTICS
 exports.getDashboardStats = async (req, res) => {
   try {
-    const students = await pool.query("SELECT COUNT(*) FROM students");
+    const students = await pool.query(
+      "SELECT COUNT(*) FROM students"
+    );
 
-    const courses = await pool.query("SELECT COUNT(*) FROM courses");
+    const courses = await pool.query(
+      "SELECT COUNT(*) FROM courses"
+    );
 
-    const departments = await pool.query("SELECT COUNT(*) FROM departments");
+    const departments = await pool.query(
+      "SELECT COUNT(*) FROM departments"
+    );
 
     const pending = await pool.query(
-      "SELECT COUNT(*) FROM registrations WHERE status = 'pending'",
+      "SELECT COUNT(*) FROM registrations WHERE status = 'pending'"
     );
 
     res.status(200).json({
@@ -20,14 +27,14 @@ exports.getDashboardStats = async (req, res) => {
         totalStudents: Number(students.rows[0].count),
         totalCourses: Number(courses.rows[0].count),
         totalDepartments: Number(departments.rows[0].count),
-        pendingRegistrations: Number(pending.rows[0].count),
-      },
+        pendingRegistrations: Number(pending.rows[0].count)
+      }
     });
   } catch (error) {
     console.error(error.message);
     res.status(500).json({
       success: false,
-      message: "Failed to load dashboard statistics",
+      message: "Failed to load dashboard statistics"
     });
   }
 };
@@ -52,13 +59,13 @@ exports.getAllStudents = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: result.rows,
+      data: result.rows
     });
   } catch (error) {
     console.error(error.message);
     res.status(500).json({
       success: false,
-      message: "Failed to retrieve students",
+      message: "Failed to retrieve students"
     });
   }
 };
@@ -88,13 +95,13 @@ exports.getAllRegistrations = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: result.rows,
+      data: result.rows
     });
   } catch (error) {
     console.error(error.message);
     res.status(500).json({
       success: false,
-      message: "Failed to retrieve registrations",
+      message: "Failed to retrieve registrations"
     });
   }
 };
@@ -108,14 +115,14 @@ exports.updateRegistrationStatus = async (req, res) => {
     if (!["approved", "rejected"].includes(status)) {
       return res.status(400).json({
         success: false,
-        message: "Status must be approved or rejected",
+        message: "Status must be approved or rejected"
       });
     }
 
     if (status === "rejected" && !rejection_reason?.trim()) {
       return res.status(400).json({
         success: false,
-        message: "Please provide a rejection reason",
+        message: "Please provide a rejection reason"
       });
     }
 
@@ -131,27 +138,27 @@ exports.updateRegistrationStatus = async (req, res) => {
         status,
         req.user.id,
         status === "rejected" ? rejection_reason.trim() : null,
-        id,
-      ],
+        id
+      ]
     );
 
     if (result.rows.length === 0) {
       return res.status(404).json({
         success: false,
-        message: "Registration not found",
+        message: "Registration not found"
       });
     }
 
     res.status(200).json({
       success: true,
       message: `Registration ${status} successfully`,
-      data: result.rows[0],
+      data: result.rows[0]
     });
   } catch (error) {
     console.error(error.message);
     res.status(500).json({
       success: false,
-      message: "Failed to update registration",
+      message: "Failed to update registration"
     });
   }
 };

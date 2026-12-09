@@ -5,25 +5,56 @@ require("dotenv").config();
 const { swaggerUi, swaggerSpec } = require("./config/swagger");
 const pool = require("./config/db");
 
+// Import routes
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
-
+const courseRoutes = require("./routes/courseRoutes");
+const courseRegistrationRoutes = require("./routes/courseRegistrationRoutes");
+const semesterRoutes = require("./routes/semesterRoutes");
+const studentRoutes = require("./routes/studentRoutes");
+const departmentRoutes = require("./routes/departmentRoutes");
 const app = express();
 
-// Middleware
+// ===============================
+// MIDDLEWARE
+// ===============================
 app.use(cors());
 app.use(express.json());
 
-// Authentication routes
-app.use("/api/auth", authRoutes);
-
-// Admin dashboard routes
-app.use("/api/admin", adminRoutes);
-
-// Swagger documentation
+// ===============================
+// SWAGGER DOCUMENTATION
+// ===============================
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-// Home route
+// ===============================
+// API ROUTES
+// ===============================
+
+// Authentication
+app.use("/api/auth", authRoutes);
+
+// Admin dashboard and management
+app.use("/api/admin", adminRoutes);
+
+// Admin course management
+app.use("/api/courses", courseRoutes);
+
+// Student course registration
+app.use("/api/course-registrations", courseRegistrationRoutes);
+
+// Admin semester management
+app.use("/api/admin/semesters", semesterRoutes);
+
+
+
+app.use("/api/student", studentRoutes);
+
+
+app.use("/api/admin/departments", departmentRoutes);
+
+// ===============================
+// HOME ROUTE
+// ===============================
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -31,7 +62,9 @@ app.get("/", (req, res) => {
   });
 });
 
-// Database test route
+// ===============================
+// DATABASE TEST ROUTE
+// ===============================
 app.get("/api/test-db", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW() AS current_time");
@@ -51,7 +84,9 @@ app.get("/api/test-db", async (req, res) => {
   }
 });
 
-// Start server
+// ===============================
+// START SERVER
+// ===============================
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
