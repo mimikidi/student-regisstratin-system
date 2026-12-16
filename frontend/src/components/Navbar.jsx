@@ -1,6 +1,8 @@
+ 
 import { useNavigate } from "react-router-dom";
 import { GraduationCap, LogOut, User } from "lucide-react";
 import { getCurrentUser, logout } from "../services/authService";
+import ThemeToggle from "./ThemeToggle";
 import "../styles/Dashboard.css";
 
 function Navbar({ title = "Student Registration System" }) {
@@ -28,11 +30,9 @@ function Navbar({ title = "Student Registration System" }) {
           </div>
         )}
 
-        <button
-          type="button"
-          className="logout-button"
-          onClick={handleLogout}
-        >
+        <ThemeToggle />
+
+        <button type="button" className="logout-button" onClick={handleLogout}>
           <LogOut size={16} />
           <span>Logout</span>
         </button>
