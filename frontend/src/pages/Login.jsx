@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, GraduationCap } from "lucide-react";
+import ThemeToggle from "../components/ThemeToggle";
 import { ROLES, login } from "../services/authService";
 import "../styles/Login.css";
 
@@ -50,6 +51,10 @@ function Login() {
 
   return (
     <div className="login-page">
+      <div className="auth-theme-toggle">
+        <ThemeToggle />
+      </div>
+
       <div className="login-card">
         <div className="login-logo">
           <GraduationCap size={34} />

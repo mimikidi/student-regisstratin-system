@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import ThemeToggle from "../components/ThemeToggle";
 import { registerStudent } from "../services/authService";
 import "../styles/Register.css";
 
@@ -78,6 +79,10 @@ function Register() {
 
   return (
     <div className="register-page">
+      <div className="auth-theme-toggle">
+        <ThemeToggle />
+      </div>
+
       <div className="register-box">
         <div className="register-header">
           <h1>Student Registration</h1>

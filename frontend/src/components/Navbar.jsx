@@ -1,4 +1,3 @@
- 
 import { useNavigate } from "react-router-dom";
 import { GraduationCap, LogOut, User } from "lucide-react";
 import { getCurrentUser, logout } from "../services/authService";

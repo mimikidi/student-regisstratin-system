@@ -2,15 +2,15 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #f1f5f9;
-  color: #1e293b;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .dashboard-navbar {
   height: 64px;
   padding: 0 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #172554;
+  color: var(--brand);
   font-size: 18px;
   font-weight: 700;
 }
@@ -29,14 +29,14 @@
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .navbar-user {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #334155;
+  color: var(--text);
   font-size: 14px;
   font-weight: 600;
 }
@@ -44,8 +44,8 @@
 .role-badge {
   padding: 2px 10px;
   border-radius: 999px;
-  background: #eaf1ff;
-  color: #2563eb;
+  background: var(--badge-bg);
+  color: var(--primary);
   font-size: 12px;
   text-transform: capitalize;
 }
@@ -55,10 +55,10 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
-  background: #ffffff;
-  color: #334155;
+  background: var(--surface);
+  color: var(--text);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -78,8 +78,8 @@
 .dashboard-sidebar {
   width: 240px;
   padding: 20px 14px;
-  background: #ffffff;
-  border-right: 1px solid #e2e8f0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
 }
 
 .sidebar-nav {
@@ -97,7 +97,7 @@
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #475569;
+  color: var(--text-muted);
   font-size: 14px;
   font-weight: 600;
   text-align: left;
@@ -105,12 +105,12 @@
 }
 
 .sidebar-item:hover {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: var(--bg);
+  color: var(--text-strong);
 }
 
 .sidebar-item.active {
-  background: #2563eb;
+  background: var(--primary);
   color: #ffffff;
 }
 
@@ -127,12 +127,12 @@
 .dashboard-header h1 {
   margin: 0 0 6px;
   font-size: 26px;
-  color: #0f172a;
+  color: var(--text-strong);
 }
 
 .dashboard-header p {
   margin: 0;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -172,15 +172,15 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: #334155;
+  color: var(--text);
 }
 
 .semester-picker select {
   padding: 8px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-border);
   border-radius: 8px;
-  background: #ffffff;
-  color: #1e293b;
+  background: var(--surface);
+  color: var(--text);
   font-size: 14px;
 }
 
@@ -188,7 +188,7 @@
   padding: 6px 14px;
   border: none;
   border-radius: 6px;
-  background: #2563eb;
+  background: var(--primary);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -196,7 +196,7 @@
 }
 
 .action-button:hover {
-  background: #1d4ed8;
+  background: var(--primary-hover);
 }
 
 .action-button:disabled {
@@ -207,7 +207,7 @@
 .permissions-section {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -216,7 +216,7 @@
 .permissions-section > span {
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .permissions-list {
@@ -228,8 +228,8 @@
 .permission-badge {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eaf1ff;
-  color: #1d4ed8;
+  background: var(--badge-bg);
+  color: var(--primary);
   font-size: 12px;
   font-weight: 600;
 }
@@ -243,35 +243,35 @@
 .stat-card {
   padding: 20px;
   border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .stat-card span {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
 }
 
 .stat-card strong {
-  color: #172554;
+  color: var(--brand);
   font-size: 28px;
 }
 
 .dashboard-card {
   padding: 24px;
   border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .dashboard-card h2 {
   margin: 0 0 18px;
   font-size: 18px;
-  color: #0f172a;
+  color: var(--text-strong);
 }
 
 .info-grid {
@@ -283,8 +283,8 @@
 .info-item {
   padding: 14px;
   border-radius: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -292,12 +292,12 @@
 
 .info-item span {
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .info-item strong {
   font-size: 15px;
-  color: #0f172a;
+  color: var(--text-strong);
 }
 
 .table-wrapper {
@@ -313,14 +313,14 @@
 .dashboard-table th,
 .dashboard-table td {
   padding: 12px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
   text-align: left;
 }
 
 .dashboard-table th {
-  color: #475569;
+  color: var(--text-muted);
   font-weight: 600;
-  background: #f8fafc;
+  background: var(--surface-soft);
 }
 
 .status-pill {
@@ -330,8 +330,8 @@
   font-size: 12px;
   font-weight: 600;
   text-transform: capitalize;
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--border);
+  color: var(--text);
 }
 
 .status-pill.approved {
@@ -350,7 +350,7 @@
 }
 
 .empty-state {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 14px;
   margin: 0;
 }
@@ -367,15 +367,15 @@
 .loading-spinner {
   width: 34px;
   height: 34px;
-  border: 3px solid #cbd5e1;
-  border-top-color: #2563eb;
+  border: 3px solid var(--input-border);
+  border-top-color: var(--primary);
   border-radius: 50%;
   animation: dashboard-spin 0.8s linear infinite;
 }
 
 .loading-text {
   margin: 0;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -386,6 +386,16 @@
 }
 
 @media (max-width: 768px) {
+  .dashboard-navbar {
+    height: auto;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .navbar-actions {
+    flex-wrap: wrap;
+  }
+
   .dashboard-body {
     flex-direction: column;
   }
@@ -393,7 +403,7 @@
   .dashboard-sidebar {
     width: 100%;
     border-right: none;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border);
   }
 
   .sidebar-nav {
